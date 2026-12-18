@@ -1,0 +1,83 @@
+set cut_paste_input [stack 0]
+version 14.0 v6
+push $cut_paste_input
+Group {
+name expoErode3
+tile_color 0x7300ffff
+note_font_color 0xffffffff
+selected true
+xpos -1523
+ypos 1599
+addUserKnob {20 User}
+addUserKnob {7 sum l erode}
+sum 50
+addUserKnob {7 exponent l multiplier R 1 3}
+exponent 1
+addUserKnob {7 multiplier l expo_clamp +INVISIBLE R 1 3}
+multiplier {{max(this.exponent,1.00001)}}
+addUserKnob {7 sum_1 l sum}
+sum_1 {{"expoErode3.Erode1.size + expoErode3.Erode2.size + expoErode3.Erode3.size + expoErode3.Erode4.size + expoErode3.Erode5.size + expoErode3.Erode6.size + expoErode3.Erode7.size + expoErode3.Erode8.size"}}
+addUserKnob {7 firstValue +INVISIBLE}
+firstValue {{"expoErode3.sum * (1-expoErode3.multiplier)/(1-pow(expoErode3.multiplier, 8))"}}
+}
+Input {
+inputs 0
+name Input1
+xpos -40
+ypos -409
+}
+Erode {
+size {{expoErode3.firstValue}}
+name Erode1
+selected true
+xpos -40
+ypos -212
+}
+Erode {
+size {{parent.Erode1.size*expoErode3.multiplier}}
+name Erode2
+xpos -40
+ypos -15
+}
+Erode {
+size {{parent.Erode2.size*expoErode3.multiplier}}
+name Erode3
+xpos -40
+ypos 185
+}
+Erode {
+size {{parent.Erode3.size*expoErode3.multiplier}}
+name Erode4
+xpos -40
+ypos 385
+}
+Erode {
+size {{parent.Erode4.size*expoErode3.multiplier}}
+name Erode5
+xpos -40
+ypos 585
+}
+Erode {
+size {{parent.Erode5.size*expoErode3.multiplier}}
+name Erode6
+xpos -40
+ypos 785
+}
+Erode {
+size {{parent.Erode6.size*expoErode3.multiplier}}
+name Erode7
+xpos -40
+ypos 985
+}
+Erode {
+size {{parent.Erode7.size*expoErode3.multiplier}}
+name Erode8
+xpos -40
+ypos 1185
+}
+Output {
+name Output1
+xpos -40
+ypos 1591
+}
+end_group
